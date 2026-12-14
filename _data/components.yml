@@ -1,0 +1,67 @@
+# Carbon Engine components, rendered on components.md and index.md.
+#
+# name:        component name; also the repository name under github.com/carbonengine
+# description: one-line summary of the component
+# docs:        true if the component publishes documentation to GitHub Pages, at /<name>/
+
+- name: audio
+  description: "The audio engine for the Carbon Engine"
+- name: blue
+  description: "Blue is the glue between Python and C++"
+- name: blueexposure
+  description: "Python exposure for C++ code as well as some utilities"
+- name: core
+  description: "Provides generic low-level functionality and cross-platform abstractions for system calls"
+- name: d3dinfo
+  description: "Python-exposed library to detect DirectX capabilities of the PC"
+- name: db
+  description: "Wrapper for game server database access"
+- name: destiny
+  description: "Core game world simulation engine for MMOs whose titles start with Eve"
+- name: exefile
+  description: "Elements used to build the final exefile executable"
+- name: geo2
+  description: "Python math library built on top of Microsoft DirectXMath"
+- name: grpc
+  description: "Provides a base for creating project specific Python gRPC modules"
+- name: imageio
+  description: "Library handling basic bitmap image manipulation and serializing images to and from some common image file formats"
+- name: imagetools
+  description: "Python extension and C++ image processing library used for loading, manipulating, and compressing image data"
+- name: ime
+  description: "exposes native input method editor functionality to Python"
+- name: io
+  description: "Provides low-level networking functionality"
+- name: localization
+  description: "Localization framework"
+- name: math
+  description: "Provides some basic math utilities for vectors, planes, quaternions etc."
+- name: mesh
+  description: "Library for 3D mesh manipulation, animation and storage"
+- name: parser
+  description: "Math expression parser"
+- name: pathfinder
+  description: "A C++ library for route finding over EVE Online map data"
+- name: pdm
+  description: "Platform Detection Module, an OS agnostic library for data collection"
+- name: pdm-proto-wrapper
+  description: "C++ library to wrap PDM output in protobuf"
+- name: prometheus
+  description: "Native Prometheus client for the monolith"
+- name: red-to-black-converter
+  description: "Tool for converting red files to black"
+- name: resources
+  description: "A suite of tools managing game assets"
+- name: scheduler
+  description: "Provides channels and a scheduler for Greenlet coroutines"
+  docs: true
+- name: spacemouse
+  description: "SpaceMouse is a small Python extension that exposes 3Dconnexion SpaceMouse input to Python"
+- name: spatial-audio-clustering
+  description: "A Wwise plugin to dynamically group and manage spatial audio objects based on their spatial proximity"
+- name: trinity
+  description: "Rendering engine for the Carbon Game Engine"
+- name: trinityaudioapi
+  description: "Single source of truth for audio interfaces shared between Carbon Trinity and Carbon Audio"
+- name: videoplayer
+  description: "A video player written on top of the Carbon Trinity rendering engine"
