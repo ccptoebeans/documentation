@@ -33,7 +33,7 @@ See the [components overview](components.md) for the full list of components.
 - [Building Carbon components](building.md)
 - [vcpkg primer](vcpkg-primer.md) and [vcpkg flight rules](vcpkg-flight-rules.md)
 - [Update Binaries](updatebinaries.md)
-- [C++ Coding Guidelines](cpp_coding_guidelines.md)
+- [C++ Coding Guidelines](coding_guidelines.md)
 
 ## About this documentation
 
