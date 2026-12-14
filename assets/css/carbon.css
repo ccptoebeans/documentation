@@ -1,0 +1,242 @@
+/*
+ * Carbon documentation theme: overview site (Jekyll).
+ *
+ * Matches the Sphinx component documentation, which is sphinx_rtd_theme restyled by
+ * doc/source/_static/carbon.css in each component. Keep the two visually in step: same
+ * sidebar, typography, links, tables, code blocks and callouts. Colours and fonts come from
+ * carbon-tokens.css, which is identical in both.
+ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: var(--carbon-font-size); }
+
+body {
+    margin: 0;
+    font-family: var(--carbon-font);
+    line-height: var(--carbon-line-height);
+    color: var(--carbon-text);
+    background: var(--carbon-surface);
+}
+
+/* ---- Layout: fixed dark sidebar, light reading area ---- */
+
+.carbon-side {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--carbon-sidebar-width);
+    overflow-y: auto;
+    background: var(--carbon-surface-dark);
+    color: var(--carbon-on-dark);
+}
+
+.carbon-main {
+    margin-left: var(--carbon-sidebar-width);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.carbon-content {
+    flex: 1;
+    width: 100%;
+    max-width: var(--carbon-content-max-width);
+    padding: 1.618em 3.236em;
+}
+
+.carbon-footer {
+    max-width: var(--carbon-content-max-width);
+    padding: 1em 3.236em 2em;
+    border-top: 1px solid var(--carbon-border);
+    color: var(--carbon-text-secondary);
+    font-size: 0.875rem;
+}
+
+/* ---- Sidebar ---- */
+
+.carbon-side-header {
+    padding: 1.25em 1em;
+    background: var(--carbon-surface-darker);
+    border-bottom: 3px solid var(--carbon-accent);
+    text-align: center;
+}
+
+.carbon-logo img {
+    display: block;
+    width: 160px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+.carbon-side-title {
+    margin: 0.75em 0 0;
+    color: var(--carbon-white);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.carbon-menu { padding: 0.5em 0 2em; }
+
+.carbon-caption {
+    margin: 1.5em 0 0.25em;
+    padding: 0 1.618em;
+    color: var(--carbon-on-dark-accent);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.carbon-menu ul { list-style: none; margin: 0; padding: 0; }
+
+.carbon-menu a {
+    display: block;
+    padding: 0.4045em 1.618em;   /* same metrics as the Sphinx (sphinx_rtd_theme) menu */
+    line-height: 18px;
+    border-left: 3px solid transparent;
+    color: var(--carbon-on-dark);
+    text-decoration: none;
+    font-size: 0.9375rem;
+}
+
+.carbon-menu a:hover { background: var(--carbon-on-dark-hover); color: var(--carbon-white); }
+
+.carbon-menu li.current > a {
+    background: var(--carbon-on-dark-current);
+    border-left-color: var(--carbon-on-dark-accent);
+    color: var(--carbon-white);
+    font-weight: 600;
+}
+
+.carbon-side a:focus-visible,
+.carbon-skip-link:focus { outline: 2px solid var(--carbon-on-dark-accent); outline-offset: -2px; }
+
+.carbon-skip-link {
+    position: absolute;
+    left: -9999px;
+    z-index: 10;
+    padding: 0.5em 1em;
+    background: var(--carbon-surface-darker);
+    color: var(--carbon-white);
+}
+.carbon-skip-link:focus { left: 0; top: 0; }
+
+/* ---- Content typography ---- */
+
+.carbon-content h1, .carbon-content h2, .carbon-content h3,
+.carbon-content h4, .carbon-content h5, .carbon-content h6 {
+    font-family: var(--carbon-font);
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 1.5em 0 0.6em;
+    color: var(--carbon-text);
+}
+.carbon-content h1 {
+    font-size: 2rem;
+    margin-top: 0.5em;
+    padding-bottom: 0.3em;
+    border-bottom: 3px solid var(--carbon-accent);
+}
+.carbon-content h2 { font-size: 1.5rem; padding-bottom: 0.2em; border-bottom: 1px solid var(--carbon-border); }
+.carbon-content h3 { font-size: 1.25rem; }
+.carbon-content h4 { font-size: 1.0625rem; }
+
+.carbon-content p, .carbon-content ul, .carbon-content ol, .carbon-content table,
+.carbon-content blockquote, .carbon-content pre, .carbon-content div.highlighter-rouge { margin: 0 0 1.25em; }
+
+.carbon-content li { margin: 0.25em 0; }
+
+.carbon-content a { color: var(--carbon-link); text-decoration: underline; text-underline-offset: 2px; }
+.carbon-content a:hover { color: var(--carbon-link-hover); }
+.carbon-content a:focus-visible { outline: 2px solid var(--carbon-link); outline-offset: 2px; }
+
+.carbon-content hr { border: 0; border-top: 1px solid var(--carbon-border); margin: 2em 0; }
+
+.carbon-content img { max-width: 100%; height: auto; }
+
+/* Inline code */
+.carbon-content code {
+    font-family: var(--carbon-font-mono);
+    font-size: 0.875em;
+    padding: 0.1em 0.35em;
+    border: 1px solid var(--carbon-border);
+    border-radius: var(--carbon-radius);
+    background: var(--carbon-surface-subtle);
+    color: var(--carbon-text);
+}
+
+/* Code blocks (Rouge, styled by syntax.css) */
+.carbon-content pre,
+.carbon-content .highlight {
+    background: var(--carbon-surface-darker);
+    border-radius: var(--carbon-radius);
+}
+.carbon-content pre {
+    padding: 0.9em 1.1em;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: #e6edf3;
+    border-left: 3px solid var(--carbon-accent);
+}
+.carbon-content pre code { padding: 0; border: 0; background: none; color: inherit; font-size: inherit; }
+.carbon-content div.highlighter-rouge pre { margin: 0; }
+
+/* Tables */
+.carbon-content table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+.carbon-content th, .carbon-content td {
+    padding: 0.5em 0.9em;
+    border: 1px solid var(--carbon-border);
+    text-align: left;
+    vertical-align: top;
+}
+.carbon-content th { background: var(--carbon-surface-dark); color: var(--carbon-white); font-weight: 600; }
+.carbon-content tr:nth-child(even) td { background: var(--carbon-surface-subtle); }
+
+/* Blockquotes are used as callouts in the Markdown sources */
+.carbon-content blockquote {
+    padding: 0.75em 1em;
+    border-left: 4px solid var(--carbon-note-border);
+    background: var(--carbon-note-bg);
+    border-radius: 0 var(--carbon-radius) var(--carbon-radius) 0;
+}
+.carbon-content blockquote > :last-child { margin-bottom: 0; }
+
+/* ---- Small screens: sidebar moves above the content ---- */
+
+.carbon-menu-toggle { display: none; }
+
+@media (max-width: 768px) {
+    .carbon-side { position: static; width: auto; }
+    .carbon-main { margin-left: 0; }
+    .carbon-content, .carbon-footer { padding-left: 1.25em; padding-right: 1.25em; }
+
+    .carbon-side-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75em;
+        padding: 0.6em 1em;
+        text-align: left;
+    }
+    .carbon-logo img { width: 64px; margin: 0; }
+    .carbon-side-title { margin: 0; flex: 1; }
+
+    .carbon-menu-toggle {
+        display: block;
+        padding: 0.4em 0.8em;
+        border: 1px solid #3a4248;
+        border-radius: var(--carbon-radius);
+        background: transparent;
+        color: var(--carbon-white);
+        font: inherit;
+        cursor: pointer;
+    }
+    .carbon-menu-toggle:focus-visible { outline: 2px solid var(--carbon-on-dark-accent); }
+
+    .carbon-menu { display: none; padding-bottom: 1em; }
+    .carbon-menu-open .carbon-menu { display: block; }
+}

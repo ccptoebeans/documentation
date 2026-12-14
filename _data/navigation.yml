@@ -1,0 +1,22 @@
+# Sidebar navigation of the overview site (see _layouts/default.html).
+# Component documentation links are added from _data/components.yml (entries with docs: true).
+
+- caption: Carbon Engine
+  items:
+    - title: Home
+      url: /
+    - title: Components
+      url: /components.html
+
+- caption: Guides
+  items:
+    - title: Building Carbon components
+      url: /building.html
+    - title: vcpkg primer
+      url: /vcpkg-primer.html
+    - title: vcpkg flight rules
+      url: /vcpkg-flight-rules.html
+    - title: Update Binaries
+      url: /updatebinaries.html
+    - title: C++ Coding Guidelines
+      url: /coding_guidelines.html

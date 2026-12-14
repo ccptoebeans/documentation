@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!--
+  Carbon documentation theme for the overview site.
+  Mirrors the layout of the Sphinx component documentation (sphinx_rtd_theme + Carbon styles):
+  dark sidebar with the Carbon logo and navigation, light reading area.
+  Brand tokens are shared with the component docs via assets/css/carbon-tokens.css.
+-->
+<html lang="{{ site.lang | default: 'en-US' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="icon" type="image/png" href="{{ '/assets/images/carbon_favicon.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/carbon-tokens.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/syntax.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/carbon.css' | relative_url }}">
+</head>
+<body>
+  <a class="carbon-skip-link" href="#content">Skip to content</a>
+  <div class="carbon-page">
+    <nav class="carbon-side" aria-label="Site navigation">
+      <div class="carbon-side-header">
+        <a class="carbon-logo" href="{{ '/' | relative_url }}">
+          <img src="{{ '/assets/images/carbon_logo.png' | relative_url }}" alt="{{ site.title | default: 'Carbon Engine Documentation' }}">
+        </a>
+        <div class="carbon-side-title">Documentation</div>
+        <button class="carbon-menu-toggle" type="button" aria-controls="carbon-menu" aria-expanded="false">&#9776; Menu</button>
+      </div>
+      <div class="carbon-menu" id="carbon-menu">
+        {%- for section in site.data.navigation %}
+        <p class="carbon-caption">{{ section.caption }}</p>
+        <ul>
+          {%- for item in section.items %}
+          {%- assign item_url = item.url | relative_url %}
+          <li{% if page.url == item.url %} class="current"{% endif %}><a href="{{ item_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+          {%- endfor %}
+        </ul>
+        {%- endfor %}
+        <p class="carbon-caption">Component documentation</p>
+        <ul>
+          {%- comment %}Root-relative: component docs are served next to this site on the same host.{% endcomment %}
+          {%- for component in site.data.components %}{% if component.docs %}
+          <li><a href="/{{ component.name }}/latest/">{{ component.name }}</a></li>
+          {%- endif %}{% endfor %}
+        </ul>
+      </div>
+    </nav>
+
+    <div class="carbon-main">
+      <main id="content" class="carbon-content">
+        {%- unless content contains "<h1" %}{% if page.title %}
+        <h1>{{ page.title }}</h1>
+        {%- endif %}{% endunless %}
+        {{ content }}
+      </main>
+      <footer class="carbon-footer">
+        <a href="https://github.com/carbonengine/documentation">Source on GitHub</a>
+        {%- if page.path %} &middot; <a href="https://github.com/carbonengine/documentation/blob/main/{{ page.path }}">View this page's source</a>{% endif %}
+      </footer>
+    </div>
+  </div>
+  <script>
+    // Small screens: the menu is collapsed behind a toggle, like the component docs' menu.
+    (function () {
+      var toggle = document.querySelector('.carbon-menu-toggle');
+      var side = document.querySelector('.carbon-side');
+      toggle.addEventListener('click', function () {
+        var open = side.classList.toggle('carbon-menu-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
+</body>
+</html>
