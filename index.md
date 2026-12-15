@@ -20,11 +20,10 @@ its own repository.
 ## Component documentation
 
 Each component publishes its own reference documentation, versioned by release. The links below always point at the
-documentation for a component's latest release; earlier releases are listed on each component's versions page.
+documentation for a component's latest release; use the version menu in a component's documentation to see earlier releases.
 
 {% for component in site.data.components %}{% if component.docs -%}
 - **[{{ component.name }}](/{{ component.name }}/latest/)**: {{ component.description }}
-  ([all versions](/{{ component.name }}/versions.html))
 {% endif %}{% endfor %}
 See the [components overview](components.md) for the full list of components.
 
